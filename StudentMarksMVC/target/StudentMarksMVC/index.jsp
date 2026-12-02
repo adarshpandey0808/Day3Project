@@ -1,0 +1,8 @@
+<%@ page contentType="text/html;charset=UTF-8" pageEncoding="UTF-8" %>
+<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Student Marks MVC</title><link rel="stylesheet" href="css/style.css"></head><body><main class="wrap narrow">
+<header><h1>Student Marks Management</h1><p>MVC Architecture · Model, View and Controller</p></header><section class="card"><h2>Enter Student Marks</h2><p>Enter marks out of 100 for each subject.</p>
+<% if(request.getAttribute("error")!=null){ %><div class="alert error"><%=request.getAttribute("error")%></div><% } %>
+<form action="calculate" method="post"><label>Student Name<input name="name" maxlength="80" required></label><label>Roll Number<input name="rollNumber" maxlength="30" required></label>
+<div class="grid"><label>Java<input type="number" name="java" min="0" max="100" required></label><label>DBMS<input type="number" name="dbms" min="0" max="100" required></label></div>
+<label>Web Technology<input type="number" name="web" min="0" max="100" required></label><div class="actions"><button type="submit">Calculate Result</button></div></form></section>
+<section class="card"><h2>MVC Components</h2><div class="grid"><div class="tile"><span class="tag">MODEL</span><p><b>Student.java</b><br>Stores student data and calculates marks.</p></div><div class="tile"><span class="tag">CONTROLLER</span><p><b>MarksServlet.java</b><br>Receives and validates form data.</p></div></div><div class="tile" style="margin-top:14px"><span class="tag">VIEW</span><p><b>index.jsp and result.jsp</b><br>Display the form and calculated result.</p></div></section><footer>Day3Project · JSP · Servlet · MVC</footer></main></body></html>
